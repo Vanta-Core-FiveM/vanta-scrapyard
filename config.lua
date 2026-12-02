@@ -1,97 +1,40 @@
 Config = {}
 
-Config.UseTarget = GetConvar('UseTarget', 'false') == 'true' -- Use qb-target interactions (don't change this, go to your server.cfg and add `setr UseTarget true` to use this and just that from true to false or the other way around)
+-- vanta-target for the list board by default; [E] prompts when target is off (setr UseTarget false) or missing.
+-- Scrapping is always an [E] prompt, since you do it from the driver's seat (target doesn't work in cars).
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing'
 
+-- deliver: where cars are scrapped (a box); list: the board with the wanted list
 Config.Locations = {
     [1] = {
-        ['main'] = vector3(2397.42, 3089.44, 49.92),
-        ['deliver'] = { coords = vector3(2351.5, 3132.96, 48.2), length = 6.0, width = 4.0, heading = 270.0 },
-        ['list'] = { coords = vector3(2403.51, 3127.95, 48.15), length = 6.0, width = 4.0, heading = 270.0 },
-    }
+        main = vector3(2397.42, 3089.44, 49.92),
+        deliver = { coords = vector3(2351.5, 3132.96, 48.2), length = 6.0, width = 4.0, heading = 270.0 },
+        list = { coords = vector3(2403.51, 3127.95, 48.15), length = 6.0, width = 4.0, heading = 270.0 },
+    },
 }
 
-Config.Items = {
-    'metalscrap',
-    'plastic',
-    'copper',
-    'iron',
-    'aluminum',
-    'steel',
-    'glass',
-}
+Config.VehicleCount = 40             -- how many models are wanted at once (picked by the server)
+Config.ListRefreshMinutes = 60       -- a new list this often
+Config.AllowOwned = false            -- true: players' own cars (player_vehicles) can be scrapped too
+Config.ScrapTime = { 28000, 37000 }  -- ms (picked by the server)
+Config.ScrapCooldown = 60            -- seconds between two cars for the same player
+Config.SendText = true               -- the board also texts the list to your phone (vanta-phone)
 
-Config.VehicleCount = 40
-Config.CurrentVehicles = {}
+-- Materials paid per car: `Rolls` times a random item from `Items`, `Amount` of it each time,
+-- plus `Bonus` with its chance.
+Config.Rewards = {
+    Rolls = { 2, 4 },
+    Items = { 'metalscrap', 'plastic', 'copper', 'iron', 'aluminum', 'steel', 'glass' },
+    Amount = { 25, 45 },
+    Bonus = { item = 'rubber', chance = 12.5, amount = { 10, 20 } },
+}
 
 Config.Vehicles = {
-    [1] = 'ninef',
-    [2] = 'ninef2',
-    [3] = 'banshee',
-    [4] = 'alpha',
-    [5] = 'baller',
-    [6] = 'bison',
-    [7] = 'huntley',
-    [8] = 'f620',
-    [9] = 'asea',
-    [10] = 'pigalle',
-    [11] = 'bullet',
-    [12] = 'turismor',
-    [13] = 'zentorno',
-    [14] = 'dominator',
-    [15] = 'blade',
-    [16] = 'chino',
-    [17] = 'sabregt',
-    [18] = 'bati',
-    [19] = 'carbonrs',
-    [20] = 'akuma',
-    [21] = 'thrust',
-    [22] = 'exemplar',
-    [23] = 'felon',
-    [24] = 'sentinel',
-    [25] = 'blista',
-    [26] = 'fusilade',
-    [27] = 'jackal',
-    [28] = 'blista2',
-    [29] = 'rocoto',
-    [30] = 'seminole',
-    [31] = 'landstalker',
-    [32] = 'picador',
-    [33] = 'prairie',
-    [34] = 'bobcatxl',
-    [35] = 'gauntlet',
-    [36] = 'virgo',
-    [37] = 'fq2',
-    [38] = 'jester',
-    [39] = 'rhapsody',
-    [40] = 'feltzer2',
-    [41] = 'buffalo',
-    [42] = 'buffalo2',
-    [43] = 'stretch',
-    [44] = 'ratloader2',
-    [45] = 'ruiner',
-    [46] = 'rebel',
-    [48] = 'slamvan',
-    [58] = 'zion',
-    [59] = 'zion2',
-    [60] = 'tampa',
-    [61] = 'sultan',
-    [62] = 'asbo',
-    [63] = 'panto',
-    [64] = 'oracle',
-    [65] = 'oracle2',
-    [66] = 'sentinel2',
-    [67] = 'baller2',
-    [68] = 'schafter2',
-    [69] = 'schwarzer',
-    [70] = 'cavalcade',
-    [71] = 'cavalcade2',
-    [72] = 'comet2',
-    [73] = 'serrano',
-    [74] = 'tailgater',
-    [75] = 'sandking',
-    [76] = 'sandking2',
-    [77] = 'cognoscenti',
-    [78] = 'stanier',
-    [79] = 'stanier',
-    [80] = 'washington',
+    'ninef', 'ninef2', 'banshee', 'alpha', 'baller', 'bison', 'huntley', 'f620', 'asea', 'pigalle',
+    'bullet', 'turismor', 'zentorno', 'dominator', 'blade', 'chino', 'sabregt', 'bati', 'carbonrs', 'akuma',
+    'thrust', 'exemplar', 'felon', 'sentinel', 'blista', 'fusilade', 'jackal', 'blista2', 'rocoto', 'seminole',
+    'landstalker', 'picador', 'prairie', 'bobcatxl', 'gauntlet', 'virgo', 'fq2', 'jester', 'rhapsody', 'feltzer2',
+    'buffalo', 'buffalo2', 'stretch', 'ratloader2', 'ruiner', 'rebel', 'slamvan', 'zion', 'zion2', 'tampa',
+    'sultan', 'asbo', 'panto', 'oracle', 'oracle2', 'sentinel2', 'baller2', 'schafter2', 'schwarzer', 'cavalcade',
+    'cavalcade2', 'comet2', 'serrano', 'tailgater', 'sandking', 'sandking2', 'cognoscenti', 'stanier', 'washington',
 }

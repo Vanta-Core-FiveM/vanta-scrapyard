@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vanta-scrapyard</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="scrapyard.css">
+</head>
+<body class="v-root">
+    <!-- The wanted list (read only: the server checks every car anyway) -->
+    <div class="board is-hidden" id="board">
+        <div class="v-panel board__body">
+            <div class="board__head">
+                <span class="board__icon" id="boardIcon"></span>
+                <div><strong id="boardTitle">Turner's Auto Wrecking</strong><small id="boardSub">Vehicles we take right now</small></div>
+                <button type="button" class="board__x" id="boardClose" title="Close">×</button>
+            </div>
+            <input class="v-input board__search" id="boardSearch" type="search" placeholder="Search" autocomplete="off">
+            <ul class="board__list" id="boardList"></ul>
+            <p class="board__foot"><span class="v-chip v-chip--accent" id="boardCount">0</span> <kbd class="v-kbd">Esc</kbd> to close</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
